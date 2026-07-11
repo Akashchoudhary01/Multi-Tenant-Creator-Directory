@@ -40,8 +40,7 @@ agency's notes about that creator stay completely private to them.
 | Runtime          | Node.js 18+                     |
 | Framework        | Express.js                      |
 | Database         | MongoDB via Mongoose            |
-| Validation       | Joi                              |
-| Testing          | Jest + Supertest + mongodb-memory-server |
+| Validation       | Joi                             |
 | Security headers | Helmet, CORS, compression       |
 
 ---
@@ -62,16 +61,6 @@ src/
 ├── seed/              # sample-data seeding script
 ├── app.js             # Express app (exported for tests, no side effects)
 └── server.js           # boots the app + DB connection, only entrypoint that binds a port
-
-tests/
-├── setup.js               # in-memory MongoDB bootstrap for Jest
-├── helpers.js              # shared test utilities
-├── agency.test.js
-├── user.test.js
-├── creator.test.js
-├── tenantIsolation.test.js  # the core multi-tenant guarantees
-├── permissions.test.js      # role-based access control
-└── planLimit.test.js        # free-plan 5-creator cap
 ```
 
 See **ARCHITECTURE.md** for a deeper explanation of the design decisions.
