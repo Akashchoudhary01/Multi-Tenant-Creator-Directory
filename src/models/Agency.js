@@ -12,8 +12,15 @@ const PLAN_LIMITS = {
 
 const agencySchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, trim: true, minlength: 2, maxlength: 120 },
-    plan: { type: String, enum: ['free', 'pro'], default: 'free' },
+    name: {
+       type: String,
+        required: true,
+         trim: true,
+          minlength: 2,
+           maxlength: 120 },
+    plan: { type: String,
+       enum: ['free', 'pro'],
+        default: 'free' },
   },
   { timestamps: true }
 );
