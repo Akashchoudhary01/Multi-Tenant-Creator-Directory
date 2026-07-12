@@ -7,9 +7,15 @@ const create = catchAsync(async (req, res) => {
 });
 
 const list = catchAsync(async (req, res) => {
-  const { items, meta } = await userService.listUsers(req.agencyId, req.query);
+ 
+  const { items, meta } = await userService.listUsers(
+  req.agencyId,
+  req.validatedQuery || req.query
+);
   res.status(200).json({ success: true, data: items, meta });
 });
+
+
 
 const getOne = catchAsync(async (req, res) => {
   const user = await userService.getUser(req.agencyId, req.params.id);
